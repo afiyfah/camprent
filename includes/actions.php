@@ -1,26 +1,38 @@
-
 <?php
+declare(strict_types=1);
 
 /**
- * CampRent - Article CMS Action Dispatcher
- * Menghubungkan formulir pengelolaan artikel
- * dengan proses CRUD artikel.
+ * CampRent - Action Dispatcher
+ * Menangani aksi artikel dan reservasi.
  */
 
 require_post();
 
-require_once __DIR__ . '/actions/content.php';
-
 $action = post_string('action', 60);
+
+// =====================================================
+// RESERVASI
+// =====================================================
+if ($action === 'create_booking') {
+
+    require_once __DIR__ . '/booking.php';
+
+    handle_booking_action($pdo, $action);
+}
+
+// =====================================================
+// ARTIKEL
+// =====================================================
+require_once __DIR__ . '/actions/content.php';
 
 try {
 
-    // Pastikan hanya aksi artikel yang diproses di sini.
     if (!in_array($action, ['save_article', 'delete_article'], true)) {
-        throw new RuntimeException('Aksi pengelolaan artikel tidak dikenal.');
+        throw new RuntimeException(
+            'Aksi pengelolaan artikel tidak dikenal.'
+        );
     }
 
-    // Proses tambah, edit, dan hapus artikel.
     handle_content_action($pdo, $action);
 
 } catch (PDOException $exception) {
