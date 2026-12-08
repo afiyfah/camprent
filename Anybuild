@@ -1,0 +1,11 @@
+
+load("//anybuild/tools:php.bzl", "php_build", "php_config", "php_serve")
+
+config = php_config(
+    schema = 1,
+    php_public_dir = ".",
+)
+
+build = php_build(config)
+
+php_serve(config, build, name = "camprent")
