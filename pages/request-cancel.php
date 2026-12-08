@@ -50,122 +50,97 @@ if (
 }
 ?>
 
-<section class="section">
-    <div class="container content-narrow">
+<section class="dashboard-shell">
+    <div class="container">
 
-        <span class="eyebrow">
-            Booking &amp; Rental
-        </span>
+        <div class="dashboard-heading">
+            <div>
+                <span class="eyebrow">Cancellation request</span>
+                <h1>Ajukan pembatalan.</h1>
+                <p>Permintaan akan ditinjau oleh staff CampRent.</p>
+            </div>
+            <a class="btn btn-outline" href="<?= e(
+                $booking
+                    ? url('booking-detail', ['id' => $booking['id']])
+                    : url('my-bookings')
+            ) ?>">← Kembali</a>
+        </div>
 
-        <h1>Ajukan Pembatalan</h1>
+        <div class="content-narrow">
+            <div class="panel-card">
 
-        <?php if (!$booking): ?>
+                <?php if (!$booking): ?>
 
-            <p>
-                Reservasi tidak ditemukan atau
-                tidak dapat diakses.
-            </p>
-
-        <?php elseif (!can_request_cancellation(
-            $booking['status'],
-            $latest === false ? null : $latest
-        )): ?>
-
-            <p>
-                Reservasi ini tidak dapat diajukan
-                pembatalan saat ini.
-            </p>
-
-            <?php if ($latest !== false): ?>
-                <p>
-                    <strong>Status pengajuan:</strong>
-                    <?= e(status_text($latest)) ?>
-                </p>
-            <?php endif; ?>
-
-        <?php else: ?>
-
-            <div class="form-card">
-
-                <p>
-                    <strong>Kode Booking:</strong>
-                    <?= e($booking['booking_code']) ?>
-                </p>
-
-                <p>
-                    <strong>Perlengkapan:</strong>
-                    <?= e($booking['equipment_name']) ?>
-                </p>
-
-                <p>
-                    <strong>Status Reservasi:</strong>
-                    <?= e(status_text($booking['status'])) ?>
-                </p>
-
-                <div class="help-note">
-                    Pengajuan pembatalan akan diperiksa
-                    oleh staff. Reservasi tidak langsung
-                    dibatalkan setelah pengajuan dikirim.
-                </div>
-
-                <form action="index.php"
-                      method="post"
-                      style="margin-top: 20px;">
-
-                    <?= csrf_field() ?>
-
-                    <input type="hidden"
-                           name="action"
-                           value="request_cancellation">
-
-                    <input type="hidden"
-                           name="booking_id"
-                           value="<?= (int) $booking['id'] ?>">
-
-                    <div class="form-group">
-
-                        <label for="reason">
-                            Alasan Pembatalan
-                        </label>
-
-                        <textarea
-                            class="form-control"
-                            id="reason"
-                            name="reason"
-                            rows="5"
-                            maxlength="1000"
-                            placeholder="Tuliskan alasan pembatalan reservasi..."
-                            required></textarea>
-
+                    <div class="empty-state">
+                        <strong>Reservasi tidak ditemukan.</strong>
+                        <p>Reservasi tidak ditemukan atau tidak dapat diakses.</p>
+                        <a class="btn btn-dark btn-small" href="<?= e(url('my-bookings')) ?>">Reservasi saya</a>
                     </div>
 
-                    <button type="submit"
-                            class="btn btn-primary">
-                        Kirim Pengajuan
-                    </button>
+                <?php else: ?>
 
-                </form>
+                    <span class="eyebrow">Booking code</span>
+                    <div class="booking-code"><?= e($booking['booking_code']) ?></div>
+
+                    <div class="booking-summary">
+                        <div>
+                            <span>Status booking</span>
+                            <strong><?= e(status_text($booking['status'])) ?></strong>
+                        </div>
+                        <div>
+                            <span>Perlengkapan</span>
+                            <strong><?= e($booking['equipment_name']) ?></strong>
+                        </div>
+                        <div>
+                            <span>Pengajuan terakhir</span>
+                            <strong><?= $latest !== false ? e(status_text($latest)) : 'Belum ada' ?></strong>
+                        </div>
+                    </div>
+
+                    <?php if (!can_request_cancellation(
+                        $booking['status'],
+                        $latest === false ? null : $latest
+                    )): ?>
+
+                        <div class="help-note">
+                            Reservasi ini tidak dapat diajukan pembatalan saat ini.
+                        </div>
+
+                    <?php else: ?>
+
+                        <div class="help-note" style="margin-bottom:18px">
+                            Pengajuan pembatalan akan diperiksa oleh staff.
+                            Reservasi tidak langsung dibatalkan setelah pengajuan dikirim.
+                        </div>
+
+                        <form action="index.php" method="post">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="action" value="request_cancellation">
+                            <input type="hidden" name="booking_id" value="<?= (int) $booking['id'] ?>">
+
+                            <div class="form-group">
+                                <label for="reason">Alasan pembatalan</label>
+                                <textarea
+                                    class="form-control"
+                                    id="reason"
+                                    name="reason"
+                                    rows="5"
+                                    maxlength="1000"
+                                    placeholder="Jelaskan alasan pembatalan dengan jelas..."
+                                    required
+                                ></textarea>
+                                <span class="form-hint">Maksimal 1000 karakter. Status permintaan akan tampil di detail reservasi.</span>
+                            </div>
+
+                            <button class="btn btn-primary" type="submit">Kirim permintaan pembatalan ↗</button>
+                        </form>
+
+                    <?php endif; ?>
+
+                <?php endif; ?>
 
             </div>
-
-        <?php endif; ?>
-
-        <p style="margin-top: 20px;">
-
-            <a class="text-link"
-               href="<?= e(
-                   $booking
-                       ? url('booking-detail', [
-                           'id' => $booking['id']
-                         ])
-                       : url('my-bookings')
-               ) ?>">
-
-                ← Kembali ke Reservasi
-
-            </a>
-
-        </p>
+        </div>
 
     </div>
 </section>

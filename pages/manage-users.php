@@ -41,7 +41,8 @@ foreach ($users as $user) {
 }
 ?>
 
-<div class="container manage-users-page">
+<section class="dashboard-shell staff-panel">
+    <div class="container">
 
     <!-- PAGE HEADER -->
     <section class="manage-users-header">
@@ -73,6 +74,12 @@ foreach ($users as $user) {
             </svg>
         </div>
     </section>
+
+        <div class="dashboard-layout">
+
+            <?php require __DIR__ . '/../layout/dashboard_sidebar.php'; ?>
+
+            <div class="dashboard-main">
 
     <!-- SUMMARY CARDS -->
     <section class="manage-users-summary">
@@ -355,4 +362,8 @@ foreach ($users as $user) {
 
     </section>
 
-</div>
+            </div>
+        </div>
+
+    </div>
+</section>

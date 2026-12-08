@@ -25,7 +25,8 @@ $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $totalLogs = count($logs);
 ?>
 
-<div class="container audit-page">
+<section class="dashboard-shell staff-panel">
+    <div class="container">
 
     <div class="audit-header">
         <div>
@@ -36,6 +37,12 @@ $totalLogs = count($logs);
             </p>
         </div>
     </div>
+
+        <div class="dashboard-layout">
+
+            <?php require __DIR__ . '/../layout/dashboard_sidebar.php'; ?>
+
+            <div class="dashboard-main">
 
     <div class="audit-summary">
         <div class="audit-summary-card">
@@ -156,4 +163,8 @@ $totalLogs = count($logs);
 
     </div>
 
-</div>
+            </div>
+        </div>
+
+    </div>
+</section>

@@ -56,7 +56,8 @@ foreach ($equipmentList as $item) {
 $currentImage = (string) ($editEquipment['image_url'] ?? '');
 ?>
 
-<div class="dashboard-content manage-equipment-page">
+<section class="dashboard-shell staff-panel">
+    <div class="container">
 
     <!-- PAGE HEADER -->
     <div class="equipment-page-header">
@@ -73,6 +74,12 @@ $currentImage = (string) ($editEquipment['image_url'] ?? '');
             <span>🎒</span>
         </div>
     </div>
+
+        <div class="dashboard-layout">
+
+            <?php require __DIR__ . '/../layout/dashboard_sidebar.php'; ?>
+
+            <div class="dashboard-main">
 
     <!-- SUMMARY CARDS -->
     <div class="equipment-summary-grid">
@@ -543,7 +550,11 @@ $currentImage = (string) ($editEquipment['image_url'] ?? '');
         </div>
     </section>
 
-</div>
+            </div>
+        </div>
+
+    </div>
+</section>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

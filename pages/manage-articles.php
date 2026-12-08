@@ -8,6 +8,7 @@ if ($editId > 0) {
     $editStmt->execute([$editId]);
     $edit = $editStmt->fetch() ?: null;
 }
+$currentCover = (string) ($edit['cover_image'] ?? '');
 
 $search = trim((string) ($_GET['q'] ?? ''));
 $statusFilter = (string) ($_GET['status'] ?? 'all');
@@ -45,6 +46,11 @@ $stats = $pdo->query(
             <div><span class="eyebrow">Camp journal CMS</span><h1>Kelola artikel.</h1><p>Buat, perbarui, simpan sebagai draft, atau publikasikan konten CampRent.</p></div>
             <a class="btn btn-outline btn-small" href="<?= e(url('articles')) ?>" target="_blank" rel="noopener">Lihat jurnal publik ↗</a>
         </div>
+
+        <div class="dashboard-layout">
+
+            <?php require __DIR__ . '/../layout/dashboard_sidebar.php'; ?>
+
         <div class="dashboard-main">
                 <div class="cms-stat-grid">
                     <div class="cms-stat"><span>Total artikel</span><strong><?= (int) $stats['total'] ?></strong></div>
@@ -56,7 +62,7 @@ $stats = $pdo->query(
                     <section class="form-card management-form cms-form">
                         <h2 style="font-size:19px"><?= $edit ? 'Edit artikel' : 'Tulis artikel baru' ?></h2>
                         <p class="small muted">Isi konten dengan bahasa yang jelas dan mudah dipahami pembaca.</p>
-                        <form method="post" action="index.php?page=manage-articles">
+                        <form method="post" action="index.php?page=manage-articles" enctype="multipart/form-data">
                             <?= csrf_field() ?>
                             <input type="hidden" name="action" value="save_article">
                             <input type="hidden" name="article_id" value="<?= (int) ($edit['id'] ?? 0) ?>">
@@ -75,9 +81,17 @@ $stats = $pdo->query(
                                 <span class="field-help">Pisahkan paragraf dengan satu baris kosong. HTML tidak akan dieksekusi.</span>
                             </div>
                             <div class="form-group">
-                                <label for="article-cover">URL gambar sampul (opsional)</label>
-                                <input class="form-control" id="article-cover" type="url" name="cover_image" maxlength="500" value="<?= e($edit['cover_image'] ?? '') ?>" placeholder="https://contoh.com/gambar.jpg">
-                                <span class="field-help">Gunakan URL gambar yang dapat diakses publik dengan protokol HTTP atau HTTPS.</span>
+                                <label for="article-cover">Gambar sampul (opsional)</label>
+                                <div class="cms-cover-preview" id="article-cover-preview" <?= $currentCover === '' ? 'hidden' : '' ?>>
+                                    <img src="<?= e($currentCover) ?>" alt="Preview gambar sampul">
+                                </div>
+                                <input class="form-control cms-file-input" id="article-cover" type="file" name="cover_file" accept="image/jpeg,image/png,image/webp,image/gif">
+                                <span class="field-help" id="article-cover-help">
+                                    Pilih gambar dari laptop: JPG, PNG, WEBP, atau GIF, maksimal 5 MB.<?= $currentCover !== '' ? ' Biarkan kosong kalau tidak ingin mengganti sampul saat ini.' : '' ?>
+                                </span>
+                                <?php if ($currentCover !== ''): ?>
+                                    <label class="cms-check"><input type="checkbox" name="remove_cover" value="1" id="article-cover-remove"> Hapus gambar sampul</label>
+                                <?php endif; ?>
                             </div>
                             <div class="form-group">
                                 <label for="article-status">Status artikel</label>
@@ -141,5 +155,60 @@ $stats = $pdo->query(
                     </section>
                 </div>
         </div>
+        </div>
     </div>
 </section>
+
+<script>
+// Preview gambar sampul sebelum disimpan (cek format & ukuran dulu di browser).
+document.addEventListener('DOMContentLoaded', function () {
+    const input = document.getElementById('article-cover');
+    const preview = document.getElementById('article-cover-preview');
+    const help = document.getElementById('article-cover-help');
+    const removeBox = document.getElementById('article-cover-remove');
+    if (!input || !preview || !help) return;
+
+    const image = preview.querySelector('img');
+    const originalSrc = image.getAttribute('src');
+    const originalHelp = help.textContent;
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+    function showOriginal() {
+        image.src = originalSrc;
+        preview.hidden = originalSrc === '' || (removeBox && removeBox.checked);
+    }
+
+    input.addEventListener('change', function () {
+        const file = this.files && this.files[0];
+        help.textContent = originalHelp;
+        help.classList.remove('danger-text');
+
+        if (!file) { showOriginal(); return; }
+
+        if (!allowedTypes.includes(file.type) || file.size > 5 * 1024 * 1024) {
+            help.textContent = !allowedTypes.includes(file.type)
+                ? 'Format gambar harus JPG, PNG, WEBP, atau GIF.'
+                : 'Ukuran gambar maksimal 5 MB.';
+            help.classList.add('danger-text');
+            this.value = '';
+            showOriginal();
+            return;
+        }
+
+        if (removeBox) removeBox.checked = false;
+        const reader = new FileReader();
+        reader.onload = function (event) {
+            image.src = event.target.result;
+            preview.hidden = false;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    if (removeBox) {
+        removeBox.addEventListener('change', function () {
+            if (this.checked) input.value = '';
+            showOriginal();
+        });
+    }
+});
+</script>

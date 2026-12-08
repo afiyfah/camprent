@@ -93,7 +93,8 @@ $rejectedBookings = (int) ($stats['rejected_bookings'] ?? 0);
 $totalRevenue = (float) ($stats['total_revenue'] ?? 0);
 ?>
 
-<div class="dashboard-content manage-equipment-page reports-page">
+<section class="dashboard-shell staff-panel">
+    <div class="container">
 
     <!-- PAGE HEADER -->
     <div class="equipment-page-header">
@@ -112,6 +113,12 @@ $totalRevenue = (float) ($stats['total_revenue'] ?? 0);
             <span>📊</span>
         </div>
     </div>
+
+        <div class="dashboard-layout">
+
+            <?php require __DIR__ . '/../layout/dashboard_sidebar.php'; ?>
+
+            <div class="dashboard-main reports-page">
 
     <!-- STATISTICS -->
     <div class="equipment-summary-grid reports-summary-grid">
@@ -519,4 +526,8 @@ $totalRevenue = (float) ($stats['total_revenue'] ?? 0);
 
     </section>
 
-</div>
+            </div>
+        </div>
+
+    </div>
+</section>
