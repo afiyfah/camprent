@@ -227,6 +227,22 @@ $backUrl = $user['role'] === 'user' ? url('my-bookings') : url('staff-dashboard'
                     <?php endif; ?>
 
                 </div>
+
+                <!-- AJUKAN PEMBATALAN (hanya user pemilik reservasi) -->
+                <?php if ($isOwner && $user['role'] === 'user' && can_request_cancellation($booking['status'], $cancel['status'] ?? null)): ?>
+                    <div class="panel-card">
+                        <div class="panel-head">
+                            <h3>Butuh membatalkan reservasi?</h3>
+                        </div>
+                        <p class="small">
+                            Ajukan alasan pembatalan. Permintaan akan ditinjau staff dan statusnya
+                            dapat dipantau di halaman ini.
+                        </p>
+                        <a class="btn btn-outline" href="<?= e(url('request-cancel', ['id' => $booking['id']])) ?>">
+                            Ajukan pembatalan
+                        </a>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
 

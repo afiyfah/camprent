@@ -3187,3 +3187,75 @@ body {
     color: #a84e36;
     font-weight: 700;
 }
+
+/* ==========================================================
+   CAMPRENT — PROGRES LACAK BOOKING
+   ========================================================== */
+.track-steps {
+    list-style: none;
+    margin: 0 0 6px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.track-steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.track-step-dot {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eef1ed;
+    color: #8a958d;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.track-step-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1.4;
+}
+
+.track-steps small {
+    font-size: 10px;
+    color: #8a958d;
+}
+
+.track-steps li.is-done .track-step-dot {
+    background: var(--sage);
+    color: var(--moss);
+}
+
+.track-steps li.is-current {
+    border-color: var(--orange);
+    background: #fff8f3;
+}
+
+.track-steps li.is-current .track-step-dot {
+    background: var(--orange);
+    color: #fff;
+}
+
+.track-steps li.is-current small {
+    color: var(--orange2);
+    font-weight: 700;
+}
+
+@media (max-width: 760px) {
+    .track-steps {
+        grid-template-columns: 1fr 1fr;
+    }
+}

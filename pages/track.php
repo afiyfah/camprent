@@ -5,27 +5,14 @@ declare(strict_types=1);
 |--------------------------------------------------------------------------
 | LACAK BOOKING (halaman publik)
 |--------------------------------------------------------------------------
-| Pengunjung cukup memasukkan kode booking + email/nomor telepon
-| yang dipakai saat reservasi. Pencarian lewat GET supaya hasilnya
-| bisa di-refresh atau dibagikan.
+| Logika pencarian dari Aulya (fitur tracking & cancellation):
+| form dikirim lewat POST ke aksi "track_booking" di
+| includes/actions/rental_customer.php (ada batas percobaan per menit),
+| lalu hasilnya disimpan sementara di session dan ditampilkan di sini.
+| Tampilan disamakan dengan versi asli (page-hero + track-wrap).
 */
-$code = strtoupper(trim((string) ($_GET['code'] ?? '')));
-$contact = trim((string) ($_GET['contact'] ?? ''));
-$tracked = null;
-
-if ($code !== '' && $contact !== '') {
-    $stmt = $pdo->prepare(
-        'SELECT b.*, e.name AS equipment_name, e.image_url, u.name AS customer_name
-         FROM bookings b
-         JOIN equipment e ON e.id = b.equipment_id
-         JOIN users u ON u.id = b.user_id
-         WHERE b.booking_code = ?
-           AND (b.contact_email = ? OR b.contact_phone = ?)
-         LIMIT 1'
-    );
-    $stmt->execute([$code, $contact, $contact]);
-    $tracked = $stmt->fetch();
-}
+$tracking = $_SESSION['camprent_tracking_result'] ?? null;
+unset($_SESSION['camprent_tracking_result']);
 
 // Pola QR dummy untuk kartu pengambilan (hanya hiasan, bukan QR asli)
 $qrPattern = [
@@ -42,7 +29,7 @@ $qrPattern = [
         </div>
         <span class="eyebrow">Booking tracker</span>
         <h1>Perjalananmu, terpantau.</h1>
-        <p>Masukkan kode booking dan email atau nomor telepon yang digunakan saat reservasi.</p>
+        <p>Masukkan kode booking dan email atau nomor telepon yang digunakan saat melakukan reservasi.</p>
     </div>
 </section>
 
@@ -51,18 +38,19 @@ $qrPattern = [
 
         <!-- FORM PENCARIAN -->
         <div class="form-card">
-            <form method="get">
-                <input type="hidden" name="page" value="track">
+            <form action="index.php" method="post">
+                <?= csrf_field() ?>
+                <input type="hidden" name="action" value="track_booking">
 
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="code">Kode booking</label>
+                        <label for="booking_code">Kode booking</label>
                         <input
                             class="form-control"
-                            id="code"
-                            name="code"
-                            value="<?= e($code) ?>"
-                            placeholder="Contoh: CR-261112-ABC123"
+                            id="booking_code"
+                            name="booking_code"
+                            maxlength="24"
+                            placeholder="Contoh: CR-DEMO-001"
                             required
                         >
                     </div>
@@ -73,71 +61,98 @@ $qrPattern = [
                             class="form-control"
                             id="contact"
                             name="contact"
-                            value="<?= e($contact) ?>"
+                            maxlength="160"
                             placeholder="Kontak saat reservasi"
                             required
                         >
                     </div>
                 </div>
 
-                <button class="btn btn-dark" type="submit">Cari reservasi ↗</button>
+                <button class="btn btn-dark" type="submit">Lacak reservasi ↗</button>
             </form>
         </div>
 
-        <?php if ($code && $contact && !$tracked): ?>
-            <div class="alert alert-error" style="margin-top:18px">
-                Booking tidak ditemukan. Periksa kembali kode dan kontak yang dimasukkan.
-            </div>
-        <?php endif; ?>
-
         <!-- HASIL PENCARIAN -->
-        <?php if ($tracked): ?>
+        <?php if ($tracking): ?>
             <div class="track-result">
 
                 <div class="panel-head">
                     <div>
                         <span class="eyebrow">Reservation found</span>
-                        <div class="booking-code"><?= e($tracked['booking_code']) ?></div>
+                        <div class="booking-code"><?= e($tracking['booking_code']) ?></div>
                     </div>
-                    <span class="status status-<?= e(status_class($tracked['status'])) ?>">
-                        <?= e(status_text($tracked['status'])) ?>
+                    <span class="status status-<?= e(status_class($tracking['status'])) ?>">
+                        <?= e(status_text($tracking['status'])) ?>
                     </span>
                 </div>
 
                 <div class="booking-summary">
                     <div>
                         <span>Perlengkapan</span>
-                        <strong><?= e($tracked['equipment_name']) ?></strong>
+                        <strong><?= e($tracking['equipment_name']) ?></strong>
                     </div>
                     <div>
                         <span>Periode sewa</span>
-                        <strong><?= e(date_id($tracked['start_date'])) ?> – <?= e(date_id($tracked['end_date'])) ?></strong>
+                        <strong><?= e(date_id($tracking['start_date'])) ?> – <?= e(date_id($tracking['end_date'])) ?></strong>
                     </div>
                     <div>
                         <span>Jumlah unit</span>
-                        <strong><?= (int) $tracked['quantity'] ?> unit</strong>
-                    </div>
-                    <div>
-                        <span>Kontak</span>
-                        <strong><?= e($tracked['contact_name']) ?></strong>
-                    </div>
-                    <div>
-                        <span>Pembayaran</span>
-                        <strong><?= e(status_text($tracked['payment_status'])) ?></strong>
-                    </div>
-                    <div>
-                        <span>Total</span>
-                        <strong><?= money($tracked['total_price']) ?></strong>
+                        <strong><?= (int) $tracking['quantity'] ?> unit</strong>
                     </div>
                 </div>
 
-                <?php if (in_array($tracked['status'], ['confirmed', 'picked_up'], true)): ?>
+                <!-- PROGRES RESERVASI -->
+                <h3 style="font-size:15px">Progres reservasi</h3>
+
+                <?php if (in_array($tracking['status'], ['cancelled', 'rejected'], true)): ?>
+                    <div class="help-note">
+                        Reservasi ini sudah tidak aktif. Catatan refund/deposit dikelola oleh staff.
+                    </div>
+                <?php else: ?>
+                    <?php
+                    $steps = [
+                        'pending' => 'Reservasi diajukan',
+                        'confirmed' => 'Reservasi dikonfirmasi',
+                        'picked_up' => 'Barang sedang disewa',
+                        'completed' => 'Barang dikembalikan',
+                    ];
+                    $current = array_search($tracking['status'], array_keys($steps), true);
+                    ?>
+                    <ol class="track-steps">
+                        <?php foreach (array_values($steps) as $i => $step): ?>
+                            <?php
+                            $state = 'todo';
+                            if ($current !== false && $i < $current) {
+                                $state = 'done';
+                            } elseif ($current !== false && $i === $current) {
+                                $state = 'current';
+                            }
+                            ?>
+                            <li class="is-<?= $state ?>">
+                                <span class="track-step-dot" aria-hidden="true"><?= $state === 'done' ? '✓' : $i + 1 ?></span>
+                                <span class="track-step-label"><?= e($step) ?></span>
+                                <small>
+                                    <?= $state === 'done' ? 'Terlewati' : ($state === 'current' ? 'Status saat ini' : 'Belum') ?>
+                                </small>
+                            </li>
+                        <?php endforeach; ?>
+                    </ol>
+                <?php endif; ?>
+
+                <?php if ($tracking['status'] === 'picked_up' && $tracking['end_date'] < date('Y-m-d')): ?>
+                    <div class="alert alert-warning" style="margin-top:14px">
+                        Periode sewa sudah lewat, tetapi barang masih tercatat belum dikembalikan.
+                    </div>
+                <?php endif; ?>
+
+                <!-- KARTU PENGAMBILAN -->
+                <?php if (in_array($tracking['status'], ['confirmed', 'picked_up'], true)): ?>
                     <div class="pickup-card">
                         <div>
                             <span class="eyebrow">Pickup pass · QR dummy</span>
                             <h3>Siapkan kartu ini saat pengambilan alat.</h3>
                             <p>
-                                Kode reservasi: <strong><?= e($tracked['booking_code']) ?></strong><br>
+                                Kode reservasi: <strong><?= e($tracking['booking_code']) ?></strong><br>
                                 Tunjukkan kode ini kepada staff CampRent. QR hanya elemen demonstrasi untuk proyek.
                             </p>
                         </div>
@@ -147,21 +162,9 @@ $qrPattern = [
                             <?php endforeach; ?>
                         </div>
                     </div>
-
-                    <h3 style="font-size:15px;margin-top:20px">Checklist serah terima</h3>
-                    <div class="checklist">
-                        <label><input type="checkbox"> Jumlah unit sesuai booking</label>
-                        <label><input type="checkbox"> Kondisi alat diperiksa</label>
-                        <label><input type="checkbox"> Aksesori lengkap</label>
-                        <label><input type="checkbox"> Jadwal pengembalian dipahami</label>
-                    </div>
-                <?php elseif ($tracked['status'] === 'pending'): ?>
-                    <div class="help-note">
+                <?php elseif ($tracking['status'] === 'pending'): ?>
+                    <div class="help-note" style="margin-top:14px">
                         Reservasi masih menunggu pembayaran simulasi dan konfirmasi staff. Masuk ke akun untuk melanjutkan.
-                    </div>
-                <?php elseif ($tracked['status'] === 'cancelled'): ?>
-                    <div class="help-note">
-                        Reservasi telah dibatalkan. Catatan refund/deposit dikelola oleh staff.
                     </div>
                 <?php endif; ?>
 
