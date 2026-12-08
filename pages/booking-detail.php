@@ -32,6 +32,23 @@ if (!$booking) {
     return;
 }
 
+// Mengambil pengajuan pembatalan terbaru
+
+$cancelStmt = $pdo->prepare(
+    "SELECT status, reason, staff_note
+     FROM cancellation_requests
+     WHERE booking_id = ?
+     AND user_id = ?
+     ORDER BY id DESC
+     LIMIT 1"
+);
+
+$cancelStmt->execute([
+    $bookingId,
+    $user['id']
+]);
+
+$cancelRequest = $cancelStmt->fetch();
 $statusLabels = [
     'pending' => 'Menunggu Konfirmasi',
     'confirmed' => 'Dikonfirmasi',
@@ -118,6 +135,27 @@ $paymentLabels = [
             <strong>Catatan:</strong>
             <?= e($booking['customer_note'] ?: '-') ?>
         </p>
+
+        <?php if ($cancelRequest): ?>
+            <div class="alert alert-info">
+                <p>
+                    <strong>Status Pengajuan Pembatalan:</strong>
+                    <?= e($statusLabels[$cancelRequest['status']] ?? $cancelRequest['status']) ?>
+                </p>
+
+                <p>
+                    <strong>Alasan:</strong>
+                    <?= e($cancelRequest['reason'] ?? '-') ?>
+                </p>
+
+                <?php if ($cancelRequest['staff_note']): ?>
+                    <p>
+                        <strong>Catatan Staff:</strong>
+                        <?= e($cancelRequest['staff_note']) ?>
+                    </p>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
 
         <a href="<?= e(url('my-bookings')) ?>">
             Kembali ke Reservasi Saya

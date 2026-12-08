@@ -112,6 +112,14 @@ $pageMeta = [
                 Jurnal
             </a>
 
+            <a
+                class="<?= e(trim(active_page($currentPage, ['track']))) ?>"
+                href="<?= e(url('track')) ?>"
+                <?= $currentPage === 'track' ? 'aria-current="page"' : '' ?>
+            >
+                Lacak Booking
+            </a>
+
             <?php if ($viewer): ?>
 
                 <!-- MENU PROFIL -->

@@ -9,6 +9,15 @@ declare(strict_types=1);
 require_post();
 
 $action = post_string('action', 60);
+// TRACK BOOKING DAN REQUEST CANCELLATION
+if (in_array(
+    $action,
+    ['track_booking', 'request_cancellation'],
+    true
+)) {
+    require __DIR__ . '/actions/rental_customer.php';
+    exit;
+}
 
 // =====================================================
 // RESERVASI
