@@ -88,3 +88,2966 @@
 .article-content .article-title a:hover{color:var(--orange2)}
 .article-content p{display:block;margin:0 0 13px;font-size:12px;line-height:1.7;color:#68746b}
 .article-content .text-link{display:inline-block;font-size:11px;font-weight:800}
+
+
+/* ==========================================================
+   CAMPRENT — NAVBAR STAFF & ADMIN POLISH
+   ========================================================== */
+
+/* Jarak menu navbar */
+.main-nav {
+    gap: 12px;
+}
+
+/* Tombol Kelola Dropdown */
+.nav-manage-dropdown > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: #edf2e9;
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .2s, color .2s, transform .2s;
+}
+
+/* Hover tombol Kelola */
+.nav-manage-dropdown > summary:hover {
+    background: #dce7d8;
+    color: var(--forest);
+}
+
+/* Kelola aktif */
+.nav-manage-dropdown.active > summary {
+    background: var(--forest);
+    color: #fff;
+}
+
+/* Dropdown menu */
+.nav-dropdown-menu {
+    min-width: 220px;
+    background: #fffdf8;
+    border: 1px solid #e4e8df;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(23, 43, 35, .12);
+}
+
+/* Link dalam dropdown */
+.nav-dropdown-menu a {
+    padding: 11px 13px;
+    border-radius: 8px;
+    color: #58665b;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background .2s, color .2s;
+}
+
+/* Hover link dropdown */
+.nav-dropdown-menu a:hover {
+    background: #edf2e9;
+    color: var(--forest);
+}
+
+/* Link dropdown aktif */
+.nav-dropdown-menu a.active {
+    background: #dce7d8;
+    color: var(--forest);
+    font-weight: 700;
+}
+
+/* Pembatas menu Staff dan Admin */
+.dropdown-divider {
+    height: 1px;
+    margin: 7px 5px;
+    background: #e4e8df;
+}
+
+/* Tombol Keluar */
+.main-nav .nav-login {
+    padding: 9px 13px;
+    border-radius: 9px;
+    transition: background .2s, color .2s;
+}
+
+.main-nav .nav-login:hover {
+    background: #fff0eb;
+    color: #a84e36;
+}
+
+/* Navbar desktop ukuran menengah */
+@media (max-width: 1100px) and (min-width: 761px) {
+    .main-nav {
+        gap: 7px;
+    }
+
+    .nav-manage-dropdown > summary {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .nav-dropdown-menu {
+        min-width: 205px;
+    }
+
+    .main-nav > a:not(.btn) {
+        font-size: 11px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+}
+
+/* Navbar mobile */
+@media (max-width: 760px) {
+    .main-nav {
+        gap: 13px;
+    }
+
+    .nav-manage-dropdown > summary {
+        width: 100%;
+        justify-content: space-between;
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .nav-dropdown-menu {
+        min-width: 0;
+        width: 100%;
+        box-shadow: none;
+        background: #f1f3ed;
+    }
+
+    .nav-dropdown-menu a {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================================
+   CAMPRENT — FIX DROPDOWN KELOLA FINAL
+   ========================================================== */
+
+/* Navbar tetap satu baris dan sejajar */
+.site-header .nav-wrap {
+    position: relative;
+}
+
+.site-header .main-nav {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 12px;
+}
+
+/* Dropdown Kelola */
+.site-header .nav-manage-dropdown {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    align-self: center;
+}
+
+/* Tombol Kelola sejajar dengan Beranda */
+.site-header .nav-manage-dropdown > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 13px;
+    margin: 0;
+    list-style: none;
+    cursor: pointer;
+    white-space: nowrap;
+    border-radius: 9px;
+    background: #edf2e9;
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.site-header .nav-manage-dropdown > summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Dropdown HARUS turun ke bawah */
+.site-header .nav-manage-dropdown > .nav-dropdown-menu {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    bottom: auto !important;
+    left: 0 !important;
+    right: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 235px;
+    min-width: 235px;
+    max-width: 280px;
+    height: auto;
+    margin: 0;
+    padding: 8px;
+    background: #fffdf8;
+    border: 1px solid #e4e8df;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(23, 43, 35, .15);
+    z-index: 9999;
+}
+
+/* Isi dropdown tidak ikut navbar */
+.site-header .nav-dropdown-menu > a {
+    display: flex !important;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 11px 13px;
+    margin: 0;
+    border-radius: 8px;
+    white-space: normal;
+    color: #58665b;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-header .nav-dropdown-menu > a:hover {
+    background: #edf2e9;
+    color: var(--forest);
+}
+
+/* Kelola aktif */
+.site-header .nav-manage-dropdown.active > summary {
+    background: var(--forest);
+    color: #fff;
+}
+
+/* Panah */
+.site-header .dropdown-arrow {
+    transition: transform .2s ease;
+}
+
+.site-header .nav-manage-dropdown[open] .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* Pembatas Staff dan Admin */
+.site-header .dropdown-divider {
+    display: block;
+    width: auto;
+    height: 1px;
+    margin: 7px 5px;
+    background: #e4e8df;
+}
+
+/* MOBILE — dropdown tetap turun */
+@media (max-width: 760px) {
+    .site-header .main-nav {
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+    }
+
+    .site-header .nav-manage-dropdown {
+        display: block;
+        width: 100%;
+        align-self: stretch;
+    }
+
+    .site-header .nav-manage-dropdown > summary {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .site-header .nav-manage-dropdown > .nav-dropdown-menu {
+        position: static !important;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        margin-top: 8px;
+        box-shadow: none;
+        background: #f1f3ed;
+    }
+}
+
+/* ==========================================================
+   CAMPRENT — FIX FOOTER POSITION
+   Footer tetap di bawah meskipun konten sedikit
+   ========================================================== */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Konten utama mengisi ruang kosong */
+#main-content {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+/* Footer tetap berada di bawah */
+.site-footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+/* ==========================================================
+   CAMPRENT — MANAGE USERS PAGE CLEAN UI
+   ========================================================== */
+
+.manage-users-page {
+    padding-top: 38px;
+    padding-bottom: 60px;
+}
+
+/* PAGE HEADER */
+.manage-users-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.manage-users-heading {
+    min-width: 0;
+}
+
+.manage-users-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #b87543;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.manage-users-heading h1 {
+    margin: 0 0 10px;
+    color: var(--forest);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.manage-users-heading p {
+    margin: 0;
+    color: #7a847b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.manage-users-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 66px;
+    height: 66px;
+    border-radius: 20px;
+    background: #eaf0e5;
+    color: var(--forest);
+}
+
+.manage-users-header-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+/* SUMMARY CARDS */
+.manage-users-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.user-summary-card {
+    min-width: 0;
+    padding: 21px;
+    background: #fffdf9;
+    border: 1px solid #e9ebe4;
+    border-radius: 17px;
+    box-shadow: 0 3px 12px rgba(23, 43, 35, .025);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.user-summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(23, 43, 35, .06);
+}
+
+.user-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.user-summary-label {
+    color: #7b857b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.user-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #edf2e9;
+    color: var(--forest);
+}
+
+.user-summary-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.user-icon-admin {
+    background: #f2eafa;
+    color: #7854a0;
+}
+
+.user-icon-staff {
+    background: #fff0df;
+    color: #b87937;
+}
+
+.user-icon-active {
+    background: #e6f4e9;
+    color: #39834b;
+}
+
+.user-summary-value {
+    margin-bottom: 7px;
+    color: var(--forest);
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.user-summary-caption {
+    color: #929a91;
+    font-size: 11px;
+}
+
+/* TABLE CARD */
+.manage-users-table-card {
+    overflow: hidden;
+    background: #fffdf9;
+    border: 1px solid #e8ebe3;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(23, 43, 35, .035);
+}
+
+.manage-users-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px 26px;
+    border-bottom: 1px solid #edf0e9;
+}
+
+.manage-users-table-header h2 {
+    margin: 0 0 7px;
+    color: var(--forest);
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.3px;
+}
+
+.manage-users-table-header p {
+    margin: 0;
+    color: #899188;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.manage-users-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: #edf2e9;
+    color: var(--forest);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* TABLE */
+.manage-users-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.manage-users-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.manage-users-table thead th {
+    padding: 15px 18px;
+    background: #f7f8f3;
+    border-bottom: 1px solid #e9ece5;
+    color: #7b857b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.manage-users-table tbody td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #f0f1ec;
+    color: #59655b;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.manage-users-table tbody tr {
+    transition: background .15s ease;
+}
+
+.manage-users-table tbody tr:hover {
+    background: #fafbf7;
+}
+
+.manage-users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* USER ID */
+.user-id {
+    color: #9ba39a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* USER NAME */
+.user-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 150px;
+}
+
+.user-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #e8efe3;
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.user-name-text {
+    color: #35483a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.user-email {
+    color: #69766b;
+    white-space: nowrap;
+}
+
+.user-phone {
+    color: #69766b;
+    white-space: nowrap;
+}
+
+.user-date {
+    color: #7f897f;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+/* ROLE BADGES */
+.user-role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.user-role-admin {
+    background: #f0e8fa;
+    color: #7954a2;
+}
+
+.user-role-staff {
+    background: #fff0df;
+    color: #ad7131;
+}
+
+.user-role-user {
+    background: #eaf0e7;
+    color: #55734f;
+}
+
+/* STATUS BADGES */
+.user-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.user-status-active {
+    background: #e8f5eb;
+    color: #38804a;
+}
+
+.user-status-inactive {
+    background: #fff0ed;
+    color: #b45d4c;
+}
+
+.user-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* EMPTY STATE */
+.manage-users-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.manage-users-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 5px;
+    border-radius: 16px;
+    background: #edf2e9;
+    color: var(--forest);
+}
+
+.manage-users-empty-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.manage-users-empty strong {
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.manage-users-empty span:not(.manage-users-empty-icon) {
+    color: #929a91;
+    font-size: 12px;
+}
+
+/* TABLE FOOTER */
+.manage-users-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 26px;
+    background: #fafbf7;
+    border-top: 1px solid #edf0e9;
+    color: #969e95;
+    font-size: 10px;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .manage-users-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .manage-users-page {
+        padding-top: 25px;
+        padding-bottom: 40px;
+    }
+
+    .manage-users-header {
+        align-items: flex-start;
+        margin-bottom: 22px;
+    }
+
+    .manage-users-heading h1 {
+        font-size: 25px;
+    }
+
+    .manage-users-heading p {
+        font-size: 12px;
+    }
+
+    .manage-users-header-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+    }
+
+    .manage-users-header-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .manage-users-summary {
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .user-summary-card {
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    .user-summary-top {
+        margin-bottom: 13px;
+    }
+
+    .user-summary-label {
+        font-size: 11px;
+    }
+
+    .user-summary-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+    }
+
+    .user-summary-value {
+        font-size: 25px;
+    }
+
+    .user-summary-caption {
+        font-size: 10px;
+    }
+
+    .manage-users-table-header {
+        align-items: flex-start;
+        padding: 19px 17px;
+    }
+
+    .manage-users-table-header h2 {
+        font-size: 15px;
+    }
+
+    .manage-users-table-header p {
+        font-size: 11px;
+    }
+
+    .manage-users-count {
+        font-size: 10px;
+        padding: 7px 9px;
+    }
+
+    .manage-users-table-footer {
+        padding: 13px 17px;
+        font-size: 9px;
+    }
+}
+
+/* ==========================================================
+   CAMPRENT — MANAGE EQUIPMENT CLEAN UI
+   ========================================================== */
+
+.manage-equipment-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+    color: #24352d;
+}
+
+/* PAGE HEADER */
+.equipment-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.equipment-eyebrow {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #6b8b72;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.equipment-page-header h1 {
+    margin: 0 0 10px;
+    color: #203d2c;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.equipment-page-header p {
+    margin: 0;
+    color: #7b877e;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.equipment-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    border-radius: 22px;
+    background: #eaf2e9;
+    font-size: 34px;
+}
+
+/* SUMMARY CARDS */
+.equipment-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.equipment-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 22px 20px;
+    border: 1px solid #e9eee8;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(31, 61, 43, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.equipment-summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(31, 61, 43, 0.07);
+}
+
+.equipment-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    font-size: 21px;
+}
+
+.equipment-icon-total {
+    background: #edf2ff;
+    color: #5472bc;
+}
+
+.equipment-icon-active {
+    background: #e8f5eb;
+    color: #438451;
+}
+
+.equipment-icon-stock {
+    background: #fff3df;
+    color: #c18b39;
+}
+
+.equipment-icon-available {
+    background: #e4f5f1;
+    color: #3a9680;
+}
+
+.equipment-summary-card p {
+    margin: 0 0 6px;
+    color: #7d8980;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.equipment-summary-card h3 {
+    margin: 0 0 5px;
+    color: #263b2d;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.equipment-summary-note {
+    color: #a0aaa2;
+    font-size: 11px;
+}
+
+/* FORM AND TABLE CARDS */
+.equipment-form-card,
+.equipment-list-card {
+    overflow: hidden;
+    margin-bottom: 28px;
+    border: 1px solid #e7ece6;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 5px 22px rgba(31, 61, 43, 0.04);
+}
+
+.equipment-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.equipment-section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.equipment-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #edf4ed;
+    color: #47714e;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.equipment-section-heading h2 {
+    margin: 0 0 6px;
+    color: #2b4031;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.equipment-section-heading p {
+    margin: 0;
+    color: #879188;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.equipment-cancel-top {
+    padding: 9px 15px;
+    border: 1px solid #e4e9e3;
+    border-radius: 9px;
+    color: #647168;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.equipment-cancel-top:hover {
+    background: #f5f7f4;
+    color: #294a32;
+}
+
+/* FORM SECTIONS */
+.equipment-form {
+    padding: 8px 28px 28px;
+}
+
+.equipment-form-section {
+    padding: 24px 0;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.equipment-form-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.equipment-section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #f0f4ed;
+    color: #55765a;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.equipment-form-section-heading h3 {
+    margin: 0 0 5px;
+    color: #35483a;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.equipment-form-section-heading p {
+    margin: 0;
+    color: #8c968e;
+    font-size: 12px;
+}
+
+.equipment-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 22px;
+}
+
+.equipment-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 9px;
+}
+
+.equipment-field-full {
+    grid-column: 1 / -1;
+}
+
+.equipment-field label {
+    color: #455549;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.equipment-field label span {
+    color: #d66b5d;
+}
+
+.equipment-field input,
+.equipment-field select,
+.equipment-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #e0e7df;
+    border-radius: 10px;
+    outline: none;
+    background: #fbfcfa;
+    color: #334438;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.equipment-field input,
+.equipment-field select {
+    min-height: 46px;
+}
+
+.equipment-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.equipment-field input::placeholder,
+.equipment-field textarea::placeholder {
+    color: #aab3aa;
+}
+
+.equipment-field input:focus,
+.equipment-field select:focus,
+.equipment-field textarea:focus {
+    border-color: #789b7b;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(120, 155, 123, 0.12);
+}
+
+.equipment-field small {
+    color: #98a198;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* PRICE PREFIX */
+.equipment-input-prefix {
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    border: 1px solid #e0e7df;
+    border-radius: 10px;
+    background: #fbfcfa;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.equipment-input-prefix:focus-within {
+    border-color: #789b7b;
+    box-shadow: 0 0 0 3px rgba(120, 155, 123, 0.12);
+}
+
+.equipment-input-prefix > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border-right: 1px solid #e0e7df;
+    background: #f1f5ef;
+    color: #6d806f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.equipment-input-prefix input {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.equipment-input-prefix input:focus {
+    border: 0;
+    box-shadow: none;
+}
+
+/* FORM BUTTONS */
+.equipment-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 25px;
+}
+
+.equipment-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.equipment-btn:hover {
+    transform: translateY(-1px);
+}
+
+.equipment-btn-primary {
+    background: #315c3b;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(49, 92, 59, 0.12);
+}
+
+.equipment-btn-primary:hover {
+    background: #254a2e;
+    box-shadow: 0 6px 14px rgba(49, 92, 59, 0.2);
+}
+
+.equipment-btn-secondary {
+    border: 1px solid #e0e7df;
+    background: #ffffff;
+    color: #69766b;
+}
+
+.equipment-btn-secondary:hover {
+    background: #f5f7f4;
+}
+
+/* TABLE HEADER */
+.equipment-list-heading {
+    padding: 24px 28px;
+}
+
+.equipment-total-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #edf4ed;
+    color: #527454;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* TABLE */
+.equipment-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.equipment-management-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.equipment-management-table thead th {
+    padding: 15px 18px;
+    border-bottom: 1px solid #e9eee8;
+    background: #f8faf7;
+    color: #849087;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.equipment-management-table tbody td {
+    padding: 17px 18px;
+    border-bottom: 1px solid #edf0eb;
+    color: #59675d;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.equipment-management-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.equipment-management-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.equipment-management-table tbody tr:hover {
+    background: #fbfcfa;
+}
+
+/* EQUIPMENT NAME */
+.equipment-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+}
+
+.equipment-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #f0f4ed;
+    font-size: 19px;
+}
+
+.equipment-name-cell div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.equipment-name-cell strong {
+    color: #334538;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.equipment-name-cell span {
+    color: #9ba49c;
+    font-size: 10px;
+}
+
+.equipment-category-badge {
+    display: inline-block;
+    max-width: 150px;
+    padding: 6px 10px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #f1f4ef;
+    color: #6c7c6c;
+    font-size: 10px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.equipment-price {
+    color: #365a3d;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.equipment-stock-number {
+    color: #4c6250;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.equipment-stock-unavailable {
+    color: #9b7b50;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* STATUS BADGES */
+.equipment-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.equipment-status-badge > span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.equipment-status-active {
+    background: #eaf5eb;
+    color: #43804b;
+}
+
+.equipment-status-active > span {
+    background: #58a665;
+}
+
+.equipment-status-inactive {
+    background: #fbeceb;
+    color: #b75d56;
+}
+
+.equipment-status-inactive > span {
+    background: #d8756d;
+}
+
+/* ACTION BUTTONS */
+.equipment-action-column {
+    text-align: center !important;
+}
+
+.equipment-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.equipment-action-buttons form {
+    margin: 0;
+}
+
+.equipment-action-edit,
+.equipment-action-deactivate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.equipment-action-edit {
+    border-color: #dce8dc;
+    background: #edf5ed;
+    color: #48734c;
+}
+
+.equipment-action-edit:hover {
+    background: #dcebdc;
+}
+
+.equipment-action-deactivate {
+    border-color: #f0dddd;
+    background: #fff2f0;
+    color: #b65e56;
+}
+
+.equipment-action-deactivate:hover {
+    background: #fbe2df;
+}
+
+/* EMPTY STATE */
+.equipment-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.equipment-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 15px;
+    border-radius: 20px;
+    background: #f0f4ed;
+    font-size: 28px;
+}
+
+.equipment-empty-state h3 {
+    margin: 0 0 8px;
+    color: #435647;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.equipment-empty-state p {
+    margin: 0;
+    color: #929d93;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 1100px) {
+    .equipment-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .manage-equipment-page {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 640px) {
+    .manage-equipment-page {
+        padding: 20px 12px 32px;
+    }
+
+    .equipment-page-header {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .equipment-page-header h1 {
+        font-size: 25px;
+    }
+
+    .equipment-page-header p {
+        font-size: 12px;
+    }
+
+    .equipment-header-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        font-size: 24px;
+    }
+
+    .equipment-summary-grid {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .equipment-summary-card {
+        gap: 10px;
+        padding: 14px 12px;
+        border-radius: 13px;
+    }
+
+    .equipment-summary-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: 17px;
+    }
+
+    .equipment-summary-card p {
+        font-size: 10px;
+    }
+
+    .equipment-summary-card h3 {
+        font-size: 21px;
+    }
+
+    .equipment-summary-note {
+        font-size: 9px;
+    }
+
+    .equipment-form-card,
+    .equipment-list-card {
+        margin-bottom: 20px;
+        border-radius: 15px;
+    }
+
+    .equipment-section-heading {
+        padding: 18px 15px;
+    }
+
+    .equipment-section-title {
+        gap: 10px;
+    }
+
+    .equipment-heading-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: 17px;
+    }
+
+    .equipment-section-heading h2 {
+        font-size: 15px;
+    }
+
+    .equipment-section-heading p {
+        font-size: 10px;
+    }
+
+    .equipment-form {
+        padding: 0 15px 20px;
+    }
+
+    .equipment-form-section {
+        padding: 20px 0;
+    }
+
+    .equipment-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .equipment-field-full {
+        grid-column: auto;
+    }
+
+    .equipment-form-section-heading {
+        gap: 10px;
+        margin-bottom: 17px;
+    }
+
+    .equipment-form-section-heading h3 {
+        font-size: 13px;
+    }
+
+    .equipment-form-section-heading p {
+        font-size: 10px;
+    }
+
+    .equipment-section-number {
+        width: 32px;
+        height: 32px;
+    }
+
+    .equipment-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .equipment-btn {
+        width: 100%;
+    }
+
+    .equipment-list-heading {
+        padding: 18px 15px;
+    }
+
+    .equipment-total-label {
+        padding: 6px 9px;
+        font-size: 9px;
+    }
+}
+
+/* ==========================================================
+   CAMPRENT — EQUIPMENT IMAGE UPLOAD
+   ========================================================== */
+
+.equipment-current-image {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+    padding: 14px;
+    border: 1px solid #e5ebe3;
+    border-radius: 12px;
+    background: #f8faf7;
+}
+
+.equipment-current-image img {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #edf2eb;
+}
+
+.equipment-current-image div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.equipment-current-image strong {
+    color: #35483a;
+    font-size: 13px;
+}
+
+.equipment-current-image small {
+    color: #8c968e;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.equipment-no-image {
+    min-height: 90px;
+}
+
+.equipment-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #edf2eb;
+    font-size: 28px;
+}
+
+.equipment-field input[type="file"] {
+    padding: 10px;
+    border: 1px dashed #b9cbb8;
+    border-radius: 10px;
+    background: #f8faf7;
+    color: #627363;
+    cursor: pointer;
+}
+
+.equipment-field input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #315c3b;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.equipment-field input[type="file"]::file-selector-button:hover {
+    background: #254a2e;
+}
+
+.equipment-image-preview-hidden {
+    display: none;
+}
+
+.equipment-table-image {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #edf2eb;
+}
+
+@media (max-width: 640px) {
+    .equipment-current-image {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .equipment-current-image img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .equipment-image-placeholder {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* ==========================================================
+   CAMPRENT — RESERVATION REPORT UI
+   ========================================================== */
+
+.reports-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.reports-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.reports-revenue-card {
+    min-width: 0;
+}
+
+.reports-revenue-value {
+    font-size: clamp(18px, 1.8vw, 25px);
+    overflow-wrap: anywhere;
+}
+
+.reports-status-overview {
+    padding: 24px;
+}
+
+.reports-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.reports-status-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.reports-status-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.reports-status-item > div span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.reports-status-item > div strong {
+    font-size: 21px;
+    color: #1e293b;
+}
+
+.reports-status-dot {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.reports-dot-pending {
+    background: #f59e0b;
+}
+
+.reports-dot-confirmed {
+    background: #3b82f6;
+}
+
+.reports-dot-picked-up {
+    background: #8b5cf6;
+}
+
+.reports-dot-completed {
+    background: #10b981;
+}
+
+.reports-dot-cancelled {
+    background: #64748b;
+}
+
+.reports-dot-rejected {
+    background: #ef4444;
+}
+
+.reports-list-card {
+    overflow: hidden;
+}
+
+.reports-filter-wrapper {
+    padding: 20px 24px;
+    border-top: 1px solid #edf0f4;
+    border-bottom: 1px solid #edf0f4;
+    background: #f8fafc;
+}
+
+.reports-filter-form {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.reports-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(100%, 320px);
+}
+
+.reports-filter-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.reports-filter-field select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 13px;
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #334155;
+    font: inherit;
+}
+
+.reports-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.reports-filter-actions .equipment-btn {
+    text-decoration: none;
+}
+
+.reports-table {
+    min-width: 1200px;
+}
+
+.reports-booking-code {
+    display: block;
+    color: #2563eb;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.reports-booking-date {
+    display: block;
+    margin-top: 6px;
+    color: #94a3b8;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.reports-customer-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 150px;
+}
+
+.reports-customer-cell strong {
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.reports-customer-cell span {
+    color: #64748b;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.reports-equipment-name {
+    color: #334155;
+    font-size: 13px;
+}
+
+.reports-date-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #334155;
+}
+
+.reports-date-separator {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.reports-page .equipment-empty-state {
+    padding: 45px 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .reports-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .reports-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .reports-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-filter-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .reports-filter-field {
+        width: 100%;
+    }
+
+    .reports-filter-actions {
+        width: 100%;
+    }
+
+    .reports-filter-actions .equipment-btn {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .reports-status-overview {
+        padding: 18px;
+    }
+}
+
+/* ==========================================================
+   CAMPRENT — AUDIT LOGS PAGE
+   ========================================================== */
+
+.audit-page {
+    padding-top: 28px;
+    padding-bottom: 40px;
+}
+
+.audit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.audit-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.audit-header h1 {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 800;
+    color: #172033;
+    margin: 0 0 10px;
+}
+
+.audit-header p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 0;
+}
+
+.audit-header-icon {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e0e7ff, #dbeafe);
+    color: #4338ca;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.audit-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.audit-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+}
+
+.audit-summary-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 15px;
+    background: #eef2ff;
+    color: #4f46e5;
+    font-size: 25px;
+}
+
+.audit-summary-card span {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.audit-summary-card h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #172033;
+    margin: 0 0 5px;
+}
+
+.audit-summary-card small {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.audit-table-card {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.audit-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.audit-table-heading h2 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #172033;
+    margin: 0 0 7px;
+}
+
+.audit-table-heading p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.audit-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.audit-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.audit-table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 15px 16px;
+    border-bottom: 1px solid #e8edf5;
+    white-space: nowrap;
+}
+
+.audit-table tbody td {
+    padding: 17px 16px;
+    border-bottom: 1px solid #f0f3f8;
+    color: #334155;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.audit-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.audit-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.audit-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.audit-time {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.audit-time strong {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.audit-time small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.audit-actor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 170px;
+}
+
+.audit-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #e0e7ff;
+    color: #4338ca;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.audit-actor div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.audit-actor strong {
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.audit-actor small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.audit-action {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.audit-entity {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #ecfeff;
+    color: #0e7490;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.audit-id {
+    color: #64748b;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.audit-description {
+    min-width: 180px;
+    max-width: 300px;
+    line-height: 1.6;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+.audit-ip {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #64748b;
+    font-family: monospace;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.audit-empty {
+    text-align: center;
+    padding: 48px 20px;
+}
+
+.audit-empty-icon {
+    font-size: 36px;
+    color: #cbd5e1;
+    margin-bottom: 14px;
+}
+
+.audit-empty strong {
+    display: block;
+    font-size: 15px;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.audit-empty p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.audit-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 24px;
+    border-top: 1px solid #edf1f7;
+    background: #fbfcfe;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .audit-page {
+        padding-top: 18px;
+    }
+
+    .audit-header {
+        align-items: flex-start;
+    }
+
+    .audit-header-icon {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        border-radius: 16px;
+        font-size: 30px;
+    }
+
+    .audit-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .audit-summary-card {
+        padding: 17px;
+    }
+
+    .audit-table-heading {
+        padding: 18px;
+        align-items: flex-start;
+    }
+
+    .audit-table-footer {
+        padding: 14px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .audit-header-icon {
+        display: none;
+    }
+
+    .audit-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================================
+   CAMPRENT — STAFF DASHBOARD POLISH
+   ========================================================== */
+
+.staff-dashboard-page {
+    background: var(--cream);
+}
+
+.staff-dashboard-heading {
+    padding: 8px 0 22px;
+}
+
+.staff-dashboard-heading h1 {
+    font-size: clamp(30px, 4vw, 40px);
+    letter-spacing: -0.045em;
+    margin: 10px 0;
+}
+
+.staff-dashboard-heading p {
+    max-width: 650px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Statistik */
+
+.staff-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.staff-dashboard-stats .stat-card {
+    padding: 21px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(23, 43, 35, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.staff-dashboard-stats .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(23, 43, 35, 0.07);
+}
+
+.staff-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.staff-stat-top > span {
+    font-size: 11px;
+    font-weight: 700;
+    color: #758078;
+    line-height: 1.5;
+}
+
+.staff-stat-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--sage);
+    font-size: 16px;
+}
+
+.staff-dashboard-stats .stat-card strong {
+    font-size: 29px;
+    margin: 13px 0 5px;
+    letter-spacing: -0.04em;
+}
+
+.staff-dashboard-stats .stat-card small {
+    font-size: 10px;
+    line-height: 1.6;
+    display: block;
+}
+
+.staff-stat-pending .staff-stat-icon {
+    background: #fff3db;
+}
+
+.staff-stat-confirmed .staff-stat-icon {
+    background: #e9f3e8;
+}
+
+.staff-stat-completed .staff-stat-icon {
+    background: #edf2f4;
+}
+
+/* Simulasi Pendapatan */
+
+.staff-revenue-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 27px 30px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    background: var(--forest);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.staff-revenue-card:after {
+    content: '';
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+    right: -60px;
+    top: -90px;
+    box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+.staff-revenue-info {
+    max-width: 470px;
+    position: relative;
+    z-index: 1;
+}
+
+.staff-revenue-info .eyebrow {
+    color: #d7dfd2;
+}
+
+.staff-revenue-info h2 {
+    font-size: 23px;
+    color: #fff;
+    margin: 12px 0 9px;
+}
+
+.staff-revenue-info p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0;
+}
+
+.staff-revenue-value {
+    min-width: 250px;
+    padding-left: 25px;
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+    position: relative;
+    z-index: 1;
+}
+
+.staff-revenue-value span {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 7px;
+}
+
+.staff-revenue-value strong {
+    display: block;
+    font: 800 30px 'Manrope', sans-serif;
+    color: #e5a77f;
+    letter-spacing: -0.04em;
+}
+
+.staff-revenue-value small {
+    display: block;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.45);
+    margin-top: 7px;
+}
+
+/* Tabel Reservasi */
+
+.staff-bookings-panel {
+    padding: 26px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(23, 43, 35, 0.035);
+}
+
+.staff-bookings-heading {
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.staff-bookings-heading .eyebrow {
+    margin-bottom: 8px;
+}
+
+.staff-bookings-heading h2 {
+    font-size: 23px;
+    margin: 4px 0 8px;
+}
+
+.staff-bookings-heading p {
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.staff-booking-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: var(--sage);
+    color: var(--forest);
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.staff-bookings-table {
+    min-width: 760px;
+}
+
+.staff-bookings-table th {
+    padding: 15px 12px;
+    background: #f8f9f5;
+}
+
+.staff-bookings-table td {
+    padding: 16px 12px;
+    font-size: 11px;
+}
+
+.staff-booking-code {
+    font-size: 11px;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+}
+
+.staff-booking-price {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.staff-detail-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border: 1px solid #dfe5dd;
+    border-radius: 999px;
+    color: var(--forest);
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.staff-detail-link:hover {
+    background: var(--forest);
+    color: #fff;
+    border-color: var(--forest);
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .staff-dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .staff-revenue-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .staff-revenue-value {
+        width: 100%;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        padding: 18px 0 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .staff-dashboard-heading h1 {
+        font-size: 30px;
+    }
+
+    .staff-dashboard-stats {
+        gap: 10px;
+    }
+
+    .staff-dashboard-stats .stat-card {
+        padding: 15px;
+    }
+
+    .staff-dashboard-stats .stat-card strong {
+        font-size: 24px;
+    }
+
+    .staff-stat-top > span {
+        font-size: 10px;
+    }
+
+    .staff-stat-icon {
+        width: 31px;
+        height: 31px;
+        font-size: 14px;
+    }
+
+    .staff-revenue-card {
+        padding: 23px;
+    }
+
+    .staff-revenue-info h2 {
+        font-size: 21px;
+    }
+
+    .staff-revenue-value strong {
+        font-size: 26px;
+    }
+
+    .staff-bookings-panel {
+        padding: 18px;
+    }
+
+    .staff-bookings-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .staff-bookings-heading h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .staff-dashboard-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .staff-dashboard-stats .stat-card {
+        padding: 13px;
+    }
+
+    .staff-dashboard-stats .stat-card strong {
+        font-size: 21px;
+    }
+
+    .staff-revenue-card {
+        padding: 19px;
+    }
+
+    .staff-revenue-value strong {
+        font-size: 23px;
+    }
+}
+
+/* ==========================================================
+   CAMPRENT — PROFILE ACCOUNT SETTINGS
+   ========================================================== */
+
+.profile-page {
+    padding-bottom: 60px;
+}
+
+.profile-heading {
+    margin-bottom: 30px;
+}
+
+.profile-heading h1 {
+    letter-spacing: -1.5px;
+}
+
+.profile-overview {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 30px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #172b23, #294638);
+    border-radius: 20px;
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(23, 43, 35, 0.10);
+}
+
+.profile-avatar {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: #dce8d8;
+    color: #172b23;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.profile-overview-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #c2d2c2;
+    margin-bottom: 7px;
+}
+
+.profile-overview-info h2 {
+    margin: 0 0 5px;
+    font-size: 24px;
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+
+.profile-overview-info p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #d4dfd5;
+}
+
+.profile-role {
+    display: inline-flex;
+    padding: 5px 12px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.profile-form-card {
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.profile-section-heading {
+    margin-bottom: 26px;
+}
+
+.profile-section-heading .eyebrow,
+.profile-history-card .eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    color: #718477;
+}
+
+.profile-section-heading h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    letter-spacing: -0.6px;
+    color: #172b23;
+}
+
+.profile-section-heading p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #7b857d;
+}
+
+.profile-form-grid {
+    gap: 22px;
+}
+
+.profile-form-grid .form-group label {
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #34483b;
+}
+
+.profile-form-grid .form-control {
+    min-height: 48px;
+    border-radius: 11px;
+    border: 1px solid #e0e6df;
+    background: #fbfcfa;
+    padding: 12px 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.profile-form-grid .form-control:focus {
+    border-color: #6d8a73;
+    box-shadow: 0 0 0 3px rgba(109, 138, 115, 0.12);
+    outline: none;
+}
+
+.profile-form-grid .profile-role-input {
+    background: #f0f3ef;
+    color: #637267;
+    font-weight: 700;
+    cursor: not-allowed;
+}
+
+.profile-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0ec;
+}
+
+.profile-save-note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #89928a;
+}
+
+.profile-form-footer .btn {
+    border-radius: 11px;
+    padding: 13px 20px;
+    white-space: nowrap;
+}
+
+.profile-history-card {
+    margin-top: 24px;
+    padding: 26px;
+    border-radius: 20px;
+}
+
+.profile-history-card .panel-head {
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-history-card .panel-head h2 {
+    margin: 0;
+    font-size: 19px;
+    color: #172b23;
+}
+
+.profile-history-card .empty-state {
+    padding: 24px 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-overview {
+        padding: 22px;
+        gap: 16px;
+        border-radius: 16px;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        border-radius: 17px;
+        font-size: 24px;
+    }
+
+    .profile-overview-info h2 {
+        font-size: 20px;
+    }
+
+    .profile-form-card {
+        padding: 22px;
+    }
+
+    .profile-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-form-footer .btn {
+        width: 100%;
+    }
+
+    .profile-history-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-overview {
+        align-items: flex-start;
+    }
+
+    .profile-overview-info p {
+        overflow-wrap: anywhere;
+    }
+
+    .profile-history-card .panel-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
