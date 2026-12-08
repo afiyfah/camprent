@@ -93,6 +93,12 @@ $currentRole = ucfirst(current_user()['role']);
             </div>
         </div>
 
+        <div class="dashboard-layout">
+
+            <?php require __DIR__ . '/../layout/dashboard_sidebar.php'; ?>
+
+            <div class="dashboard-main">
+
         <!-- STATISTIK RESERVASI -->
         <div class="staff-dashboard-stats">
 
@@ -305,5 +311,7 @@ $currentRole = ucfirst(current_user()['role']);
 
         </div>
 
+            </div>
+        </div>
     </div>
 </section>

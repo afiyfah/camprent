@@ -30,7 +30,7 @@ $pageMeta = [
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="assets/css/style.css?v=2.0.2">
+    <link rel="stylesheet" href="assets/css/style.css?v=2.0.3">
 </head>
 
 <body>
@@ -97,9 +97,9 @@ $pageMeta = [
             </a>
 
             <a
-                class="<?= e(trim(active_page($currentPage, ['equipment']))) ?>"
+                class="<?= e(trim(active_page($currentPage, ['equipment', 'equipment-detail']))) ?>"
                 href="<?= e(url('equipment')) ?>"
-                <?= $currentPage === 'equipment' ? 'aria-current="page"' : '' ?>
+                <?= in_array($currentPage, ['equipment', 'equipment-detail'], true) ? 'aria-current="page"' : '' ?>
             >
                 Perlengkapan
             </a>
@@ -112,112 +112,50 @@ $pageMeta = [
                 Jurnal
             </a>
 
+            <a
+                class="<?= e(trim(active_page($currentPage, ['track']))) ?>"
+                href="<?= e(url('track')) ?>"
+                <?= $currentPage === 'track' ? 'aria-current="page"' : '' ?>
+            >
+                Lacak Booking
+            </a>
+
             <?php if ($viewer): ?>
 
-                <!-- MENU PROFIL -->
-                <a
-                    class="<?= e(trim(active_page($currentPage, ['profile']))) ?>"
-                    href="<?= e(url('profile')) ?>"
-                >
-                    Profil
-                </a>
-
-                <!-- DROPDOWN KELOLA STAFF DAN ADMIN -->
-                <?php if (is_staff()): ?>
-
-                    <?php
-                    $managePages = [
-                        'manage-articles',
-                        'manage-equipment',
-                        'manage-categories',
-                        'reports',
-                        'manage-users',
-                        'audit-logs',
-                    ];
-
-                    $isManageActive = in_array($currentPage, $managePages, true);
-                    ?>
-
-                    <details class="nav-manage-dropdown <?= $isManageActive ? 'active' : '' ?>">
-
-                        <summary>
-                            <span>Kelola</span>
-                            <span class="dropdown-arrow" aria-hidden="true">⌄</span>
-                        </summary>
-
-                        <div class="nav-dropdown-menu">
-
-                            <!-- STAFF -->
-                            <a
-                                class="<?= e(trim(active_page($currentPage, ['manage-equipment']))) ?>"
-                                href="<?= e(url('manage-equipment')) ?>"
-                            >
-                                <span>Kelola Perlengkapan</span>
-                            </a>
-
-                            <a
-                                class="<?= e(trim(active_page($currentPage, ['manage-categories']))) ?>"
-                                href="<?= e(url('manage-categories')) ?>"
-                            >
-                                <span>Kelola Kategori</span>
-                            </a>
-
-                            <a
-                                class="<?= e(trim(active_page($currentPage, ['manage-articles']))) ?>"
-                                href="<?= e(url('manage-articles')) ?>"
-                            >
-                                <span>Kelola Artikel</span>
-                            </a>
-
-                            <a
-                                class="<?= e(trim(active_page($currentPage, ['reports']))) ?>"
-                                href="<?= e(url('reports')) ?>"
-                            >
-                                <span>Laporan</span>
-                            </a>
-
-                            <!-- ADMIN -->
-                            <?php if (is_admin()): ?>
-
-                                <div class="dropdown-divider"></div>
-
-                                <a
-                                    class="<?= e(trim(active_page($currentPage, ['manage-users']))) ?>"
-                                    href="<?= e(url('manage-users')) ?>"
-                                >
-                                    <span>Kelola Pengguna</span>
-                                </a>
-
-                                <a
-                                    class="<?= e(trim(active_page($currentPage, ['audit-logs']))) ?>"
-                                    href="<?= e(url('audit-logs')) ?>"
-                                >
-                                    <span>Audit Logs</span>
-                                </a>
-
-                            <?php endif; ?>
-
-                        </div>
-
-                    </details>
-
+                <!-- MENU PANEL: user ke Dashboard, staff/admin ke Panel -->
+                <?php if (($viewer['role'] ?? 'user') === 'user'): ?>
+                    <a class="nav-dashboard" href="<?= e(url('dashboard')) ?>">
+                        Dashboard
+                    </a>
+                <?php else: ?>
+                    <a class="nav-dashboard" href="<?= e(url('staff-dashboard')) ?>">
+                        Panel <?= e(ucfirst($viewer['role'])) ?>
+                    </a>
                 <?php endif; ?>
+
+                <!-- AVATAR + NAMA DEPAN, menuju halaman profil -->
+                <div class="nav-user">
+                    <a
+                        class="avatar-mini"
+                        href="<?= e(url('profile')) ?>"
+                        aria-label="Buka profil"
+                    >
+                        <?= e(strtoupper(substr($viewer['name'], 0, 1))) ?>
+                    </a>
+                    <span><?= e(explode(' ', $viewer['name'])[0]) ?></span>
+                </div>
 
                 <!-- LOGOUT -->
                 <form method="post" action="index.php" class="inline-form">
-
                     <?= csrf_field() ?>
-
                     <input
                         type="hidden"
                         name="action"
                         value="logout"
                     >
-
                     <button class="nav-login" type="submit">
                         Keluar
                     </button>
-
                 </form>
 
             <?php else: ?>
@@ -228,7 +166,7 @@ $pageMeta = [
                 </a>
 
                 <a class="btn btn-small btn-primary" href="<?= e(url('register')) ?>">
-                    Daftar <span>↗</span>
+                    Mulai Sewa <span>↗</span>
                 </a>
 
             <?php endif; ?>

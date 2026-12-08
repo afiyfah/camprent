@@ -13,6 +13,7 @@
             <a href="<?= e(url('home')) ?>">Beranda</a>
             <a href="<?= e(url('equipment')) ?>">Katalog perlengkapan</a>
             <a href="<?= e(url('articles')) ?>">Jurnal camping</a>
+            <a href="<?= e(url('track')) ?>">Lacak reservasi</a>
         </div>
         <div>
             <strong>Hubungi kami</strong>

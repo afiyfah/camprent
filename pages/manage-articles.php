@@ -45,6 +45,11 @@ $stats = $pdo->query(
             <div><span class="eyebrow">Camp journal CMS</span><h1>Kelola artikel.</h1><p>Buat, perbarui, simpan sebagai draft, atau publikasikan konten CampRent.</p></div>
             <a class="btn btn-outline btn-small" href="<?= e(url('articles')) ?>" target="_blank" rel="noopener">Lihat jurnal publik ↗</a>
         </div>
+
+        <div class="dashboard-layout">
+
+            <?php require __DIR__ . '/../layout/dashboard_sidebar.php'; ?>
+
         <div class="dashboard-main">
                 <div class="cms-stat-grid">
                     <div class="cms-stat"><span>Total artikel</span><strong><?= (int) $stats['total'] ?></strong></div>
@@ -140,6 +145,7 @@ $stats = $pdo->query(
                         <?php endif; ?>
                     </section>
                 </div>
+        </div>
         </div>
     </div>
 </section>

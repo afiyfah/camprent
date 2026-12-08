@@ -3051,3 +3051,75 @@ body {
         gap: 12px;
     }
 }
+
+/* ==========================================================
+   CAMPRENT — PANEL SIDEBAR LAYOUT (selaras dengan versi asli)
+   Halaman panel staff/admin sekarang memakai sidebar seperti
+   halaman Profil, sehingga area konten lebih sempit (±915px).
+   Tabel dibuat lebih ringkas supaya kolom Aksi tidak terpotong.
+   ========================================================== */
+.dashboard-main .equipment-management-table,
+.dashboard-main .reports-table {
+    min-width: 0;
+}
+
+.dashboard-main .equipment-management-table th,
+.dashboard-main .equipment-management-table td {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.dashboard-main .equipment-name-cell {
+    min-width: 150px;
+}
+
+.dashboard-main .reports-customer-cell {
+    min-width: 0;
+}
+
+/* Kolom grid (form + daftar) tidak boleh melebar melebihi area konten */
+.dashboard-main .management-grid > * {
+    min-width: 0;
+}
+
+.dashboard-main .management-grid .data-table {
+    min-width: 0;
+}
+
+/* Navbar kembali ke susunan versi asli (tanpa dropdown Kelola),
+   jadi jarak antar menu dikembalikan seperti semula. */
+@media (min-width: 981px) {
+    .site-header .main-nav {
+        gap: 28px;
+    }
+}
+
+@media (max-width: 980px) and (min-width: 761px) {
+    .site-header .main-nav {
+        gap: 16px;
+    }
+}
+
+/* Di HP menu harus tertutup dulu dan baru terbuka lewat tombol ☰
+   (aturan ".site-header .main-nav { display: flex }" sebelumnya
+   membuat menu selalu terbuka). */
+@media (max-width: 760px) {
+    .site-header .main-nav {
+        display: none;
+    }
+
+    .site-header .main-nav.open {
+        display: flex;
+    }
+
+    .site-header .main-nav .nav-login {
+        padding-left: 0;
+        padding-right: 0;
+        text-align: left;
+    }
+}
+
+/* Bayangan skip-link sempat terlihat di pojok kiri atas header */
+.skip-link:not(:focus) {
+    box-shadow: none;
+}

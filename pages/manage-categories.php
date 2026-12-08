@@ -48,7 +48,8 @@ foreach ($categories as $category) {
 }
 ?>
 
-<div class="dashboard-content manage-categories-page">
+<section class="dashboard-shell staff-panel">
+    <div class="container">
 
     <!-- PAGE HEADER -->
     <div class="equipment-page-header">
@@ -67,6 +68,12 @@ foreach ($categories as $category) {
             <span>🗂️</span>
         </div>
     </div>
+
+        <div class="dashboard-layout">
+
+            <?php require __DIR__ . '/../layout/dashboard_sidebar.php'; ?>
+
+            <div class="dashboard-main">
 
     <!-- SUMMARY CARDS -->
     <div class="equipment-summary-grid">
@@ -426,4 +433,8 @@ foreach ($categories as $category) {
 
     </section>
 
-</div>
+            </div>
+        </div>
+
+    </div>
+</section>

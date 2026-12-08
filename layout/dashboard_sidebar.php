@@ -1,57 +1,113 @@
 <?php
 declare(strict_types=1);
 
-$user = require_login();
-$currentPage = (string) ($_GET['page'] ?? 'dashboard');
-$role = $user['role'] ?? 'user';
+/*
+|--------------------------------------------------------------------------
+| SIDEBAR PANEL (Dashboard user, staff, dan admin)
+|--------------------------------------------------------------------------
+| Dipanggil dari halaman panel di dalam <div class="dashboard-layout">.
+| Nama variabel diberi awalan "sidebar" supaya tidak menimpa variabel
+| milik halaman yang memanggilnya (misalnya $user atau $role).
+*/
 
-if ($role === 'user') {
-    $menu = [
-        ['Dashboard', 'dashboard'],
-        ['Reservasi Saya', 'my-bookings'],
-        ['Profil Saya', 'profile'],
-    ];
-} else {
-    $menu = [
-        ['Dashboard Staff', 'staff-dashboard'],
-        ['Kelola Perlengkapan', 'manage-equipment'],
-        ['Kelola Kategori', 'manage-categories'],
-        ['Kelola Artikel', 'manage-articles'],
-        ['Laporan', 'reports'],
-    ];
-
-    if ($role === 'admin') {
-        $menu[] = ['Kelola Pengguna', 'manage-users'];
-        $menu[] = ['Audit Log', 'audit-logs'];
-    }
-}
+$sidebarRole = current_user()['role'] ?? 'user';
+$sidebarPage = $page ?? (string) ($_GET['page'] ?? 'dashboard');
 ?>
 
-<aside class="dashboard-sidebar">
+<aside class="sidebar">
 
-    <div class="sidebar-user">
-        <strong><?= e($user['name']) ?></strong>
-        <small><?= e($user['email']) ?></small>
-        <small>Role: <?= e(ucfirst($role)) ?></small>
-    </div>
+    <div class="sidebar-label">Workspace</div>
 
-    <nav class="sidebar-menu">
-        <?php foreach ($menu as $item): ?>
+    <?php if ($sidebarRole === 'user'): ?>
+
+        <a
+            class="<?= e(active_page($sidebarPage, ['dashboard'])) ?>"
+            href="<?= e(url('dashboard')) ?>"
+        >
+            <span>⌂</span> Ringkasan
+        </a>
+
+        <a
+            class="<?= e(active_page($sidebarPage, ['my-bookings', 'booking-detail'])) ?>"
+            href="<?= e(url('my-bookings')) ?>"
+        >
+            <span>▤</span> Reservasi Saya
+        </a>
+
+        <a
+            class="<?= e(active_page($sidebarPage, ['profile'])) ?>"
+            href="<?= e(url('profile')) ?>"
+        >
+            <span>◉</span> Profil
+        </a>
+
+    <?php else: ?>
+
+        <a
+            class="<?= e(active_page($sidebarPage, ['staff-dashboard'])) ?>"
+            href="<?= e(url('staff-dashboard')) ?>"
+        >
+            <span>⌂</span> Dashboard
+        </a>
+
+        <a
+            class="<?= e(active_page($sidebarPage, ['manage-equipment'])) ?>"
+            href="<?= e(url('manage-equipment')) ?>"
+        >
+            <span>▣</span> Alat Camping
+        </a>
+
+        <a
+            class="<?= e(active_page($sidebarPage, ['manage-categories'])) ?>"
+            href="<?= e(url('manage-categories')) ?>"
+        >
+            <span>▦</span> Kategori
+        </a>
+
+        <a
+            class="<?= e(active_page($sidebarPage, ['manage-articles'])) ?>"
+            href="<?= e(url('manage-articles')) ?>"
+        >
+            <span>▤</span> Artikel
+        </a>
+
+        <a
+            class="<?= e(active_page($sidebarPage, ['reports'])) ?>"
+            href="<?= e(url('reports')) ?>"
+        >
+            <span>◫</span> Laporan
+        </a>
+
+        <?php if ($sidebarRole === 'admin'): ?>
+
+            <div class="sidebar-label">Administrator</div>
+
             <a
-                class="<?= e(active_page($currentPage, [$item[1]])) ?>"
-                href="<?= e(url($item[1])) ?>"
+                class="<?= e(active_page($sidebarPage, ['manage-users'])) ?>"
+                href="<?= e(url('manage-users')) ?>"
             >
-                <?= e($item[0]) ?>
+                <span>♙</span> Manajemen Akun
             </a>
-        <?php endforeach; ?>
-    </nav>
 
-    <div class="sidebar-logout">
-        <form method="post">
-            <?= csrf_field() ?>
-            <input type="hidden" name="action" value="logout">
-            <button type="submit">Keluar dari akun ↗</button>
-        </form>
-    </div>
+            <a
+                class="<?= e(active_page($sidebarPage, ['audit-logs'])) ?>"
+                href="<?= e(url('audit-logs')) ?>"
+            >
+                <span>◷</span> Log Aktivitas
+            </a>
+
+        <?php endif; ?>
+
+    <?php endif; ?>
+
+    <div class="sidebar-label">Lainnya</div>
+
+    <a href="<?= e(url('equipment')) ?>">
+        <span>⌕</span> Lihat Katalog
+    </a>
+
+    <a href="<?= e(url('track')) ?>">
+        <span>◎</span> Lacak Booking
+    </a>
 
 </aside>
