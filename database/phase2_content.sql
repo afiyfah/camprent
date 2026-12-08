@@ -37,7 +37,7 @@ SELECT NULL,
        'checklist-alat-camping',
        'Daftar perlengkapan inti untuk membantu perjalanan camping lebih aman dan nyaman.',
        'Persiapan yang baik dimulai dari daftar perlengkapan. Kelompokkan barang berdasarkan fungsi agar proses pengecekan lebih mudah. Perlengkapan shelter mencakup tenda, pasak, flysheet, dan footprint.\n\nUntuk istirahat, siapkan sleeping bag, matras, dan pakaian hangat. Peralatan memasak dapat berupa kompor portable, nesting, alat makan, serta air minum yang cukup. Jangan lupakan lampu, baterai cadangan, kotak P3K, jas hujan, dan kantong sampah.\n\nSesuaikan isi tas dengan durasi, cuaca, dan karakter lokasi. Periksa kembali kondisi alat sebelum berangkat dan pastikan semua perlengkapan dikemas dengan aman.',
-       'https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1200&q=85',
+       'https://www.thearmynavystores.com/cdn/shop/articles/camping.png?v=1764715586&width=1500',
        'published', CURRENT_TIMESTAMP
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM articles WHERE slug = 'checklist-alat-camping');
@@ -48,7 +48,7 @@ SELECT NULL,
        'etika-menjaga-alam-saat-camping',
        'Nikmati alam tanpa meninggalkan jejak. Kebiasaan kecil membuat area camping tetap lestari.',
        'Camping bukan hanya tentang mendirikan tenda dan menikmati pemandangan. Kita juga bertanggung jawab menjaga tempat yang dikunjungi. Gunakan jalur yang telah tersedia dan hindari merusak vegetasi di sekitar lokasi.\n\nBawa kembali seluruh sampah, termasuk sisa makanan dan kemasan kecil. Gunakan area api unggun yang diizinkan oleh pengelola dan pastikan api benar-benar padam sebelum meninggalkan lokasi. Hormati ketenangan pengunjung lain dengan menjaga volume suara, terutama pada malam hari.\n\nPrinsip sederhana yang bisa dipegang adalah meninggalkan lokasi dalam keadaan sama baiknya atau lebih baik daripada saat kita datang.',
-       'https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85',
+       'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85',
        'published', CURRENT_TIMESTAMP
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM articles WHERE slug = 'etika-menjaga-alam-saat-camping');
