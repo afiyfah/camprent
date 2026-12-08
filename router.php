@@ -1,23 +1,19 @@
-
 <?php
-declare(strict_types=1);
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-$path = parse_url(
-    $_SERVER['REQUEST_URI'] ?? '/',
-    PHP_URL_PATH
-) ?: '/';
-
-$file = realpath(__DIR__ . $path);
-$root = realpath(__DIR__);
-
-if (
-    $path !== '/'
-    && $file !== false
-    && $root !== false
-    && str_starts_with($file, $root . DIRECTORY_SEPARATOR)
-    && is_file($file)
-) {
-    return false;
+// Halaman utama
+if ($path === '/' || $path === '') {
+    require __DIR__ . '/index.php';
+    return true;
 }
 
-require __DIR__ . '/index.php';
+// Blokir file dan folder sensitif
+if (preg_match('#^/(config|database|tests)(/|$)#', $path)
+    || preg_match('#\.(sql|toml|env|md|yml|yaml)$#i', $path)) {
+    http_response_code(403);
+    echo 'Forbidden';
+    return true;
+}
+
+// Selain itu, layani file seperti biasa
+return false;
