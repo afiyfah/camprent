@@ -1,5 +1,7 @@
+
 -- CampRent | Native PHP + MySQL
 -- Import this file using phpMyAdmin. It creates the database and demo data.
+
 CREATE DATABASE IF NOT EXISTS camprent CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE camprent;
 
@@ -84,6 +86,7 @@ CREATE TABLE bookings (
     total_price DECIMAL(12,2) NOT NULL,
     status ENUM('pending','confirmed','picked_up','completed','cancelled','rejected') NOT NULL DEFAULT 'pending',
     payment_status ENUM('unpaid','paid_demo','refund_recorded') NOT NULL DEFAULT 'unpaid',
+    payment_method ENUM('cash_on_pickup','bank_transfer') DEFAULT NULL,
     contact_name VARCHAR(120) NOT NULL,
     contact_email VARCHAR(160) NOT NULL,
     contact_phone VARCHAR(30) NOT NULL,
@@ -144,6 +147,7 @@ CREATE TABLE audit_logs (
 ) ENGINE=InnoDB;
 
 -- Demo accounts. Passwords are hashed with PHP password_hash().
+
 INSERT INTO users (id, name, email, phone, password_hash, role) VALUES
 (1, 'CampRent Administrator', 'admin@demo.test', '081200000001', '$2y$12$mwmdOrqnD5GBYV790kMequGXIQ25q0mVznOMErS6AlxCTXp/QD4o6', 'admin'),
 (2, 'CampRent Staff', 'staff@demo.test', '081200000002', '$2y$12$ncXTvS8g47y31sg5hMYpW.zhRuOz6ZsEcgfS9XNOlAQK7c5xf3HQu', 'staff'),
@@ -172,9 +176,65 @@ INSERT INTO articles (id, author_id, title, slug, excerpt, content, cover_image,
 (3, 1, 'Camping Pertama: Etika Menjaga Alam', 'etika-menjaga-alam-saat-camping', 'Nikmati alam tanpa meninggalkan jejak. Kebiasaan kecil membuat area camping tetap lestari.', 'Camping bukan hanya tentang mendirikan tenda dan menikmati pemandangan. Kita juga bertanggung jawab menjaga tempat yang dikunjungi. Gunakan jalur yang telah tersedia dan hindari merusak vegetasi di sekitar lokasi.\n\nBawa kembali seluruh sampah, termasuk sisa makanan dan kemasan kecil. Gunakan area api unggun yang diizinkan oleh pengelola dan pastikan api benar-benar padam sebelum meninggalkan lokasi. Hormati ketenangan pengunjung lain dengan menjaga volume suara, terutama pada malam hari.\n\nPrinsip sederhana yang bisa dipegang adalah meninggalkan lokasi dalam keadaan sama baiknya atau lebih baik daripada saat kita datang.', 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85', 'published', NOW());
 
 -- Sample activity for the demo dashboard and user history.
-INSERT INTO bookings (id, booking_code, user_id, equipment_id, quantity, start_date, end_date, rental_days, unit_price, total_price, status, payment_status, contact_name, contact_email, contact_phone, customer_note) VALUES
-(1, 'CR-DEMO-001', 3, 1, 1, '2026-11-20', '2026-11-22', 3, 65000, 195000, 'confirmed', 'paid_demo', 'Raka Pratama', 'user@demo.test', '081200000003', 'Demo booking yang sudah dikonfirmasi.'),
-(2, 'CR-DEMO-002', 3, 5, 1, '2026-11-25', '2026-11-25', 1, 25000, 25000, 'pending', 'unpaid', 'Raka Pratama', 'user@demo.test', '081200000003', 'Demo booking menunggu pembayaran simulasi.');
+-- Payment method has been added to demo bookings.
+
+INSERT INTO bookings (
+    id,
+    booking_code,
+    user_id,
+    equipment_id,
+    quantity,
+    start_date,
+    end_date,
+    rental_days,
+    unit_price,
+    total_price,
+    status,
+    payment_status,
+    payment_method,
+    contact_name,
+    contact_email,
+    contact_phone,
+    customer_note
+) VALUES
+(
+    1,
+    'CR-DEMO-001',
+    3,
+    1,
+    1,
+    '2026-11-20',
+    '2026-11-22',
+    3,
+    65000,
+    195000,
+    'confirmed',
+    'paid_demo',
+    'bank_transfer',
+    'Raka Pratama',
+    'user@demo.test',
+    '081200000003',
+    'Demo booking yang sudah dikonfirmasi.'
+),
+(
+    2,
+    'CR-DEMO-002',
+    3,
+    5,
+    1,
+    '2026-11-25',
+    '2026-11-25',
+    1,
+    25000,
+    25000,
+    'pending',
+    'unpaid',
+    NULL,
+    'Raka Pratama',
+    'user@demo.test',
+    '081200000003',
+    'Demo booking menunggu pembayaran simulasi.'
+);
 
 INSERT INTO cancellation_requests (id, booking_id, user_id, reason, status) VALUES
 (1, 2, 3, 'Ada perubahan jadwal perjalanan sehingga reservasi kompor portable perlu dibatalkan.', 'pending');
