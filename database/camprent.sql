@@ -2,8 +2,7 @@
 -- CampRent | Native PHP + MySQL
 -- Import this file using phpMyAdmin. It creates the database and demo data.
 
-CREATE DATABASE IF NOT EXISTS camprent CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE camprent;
+
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS booking_returns;
